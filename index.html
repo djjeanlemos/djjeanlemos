@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Jean Lemos | Official Hub & Techno Merchandise</title>
+    <style>
+        /* Base Styling & Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #0a0a0c;
+            color: #f5f5f7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Variables / Themes */
+        :root {
+            --accent-color: #8a2be2; /* Deep Techno Violet Accent */
+            --dark-surface: #121216;
+            --light-text: #f5f5f7;
+            --muted-text: #8e8e93;
+            --border-color: #22222a;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: table;
+            width: 100%;
+            height: 70px;
+        }
+
+        .logo {
+            display: table-cell;
+            vertical-align: middle;
+            font-size: 18pt;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--light-text);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+        }
+
+        .nav-menu a {
+            color: var(--muted-text);
+            text-decoration: none;
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-left: 32px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--light-text);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 180px 0 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a0f2b 0%, #0a0a0c 70%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-tag {
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 42pt;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 12pt;
+            color: var(--muted-text);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--light-text);
+            color: #0a0a0c;
+            padding: 16px 36px;
+            font-size: 10pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e5e5ea;
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections Base */
+        .section-padding {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 20pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 48px;
+            position: relative;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin-top: 12px;
+        }
+
+        /* Profile Layout (Using Table for Structure instead of Flex/Grid if necessary, or clean block elements) */
+        .profile-table {
+            display: table;
+            width: 100%;
+        }
+
+        .profile-cell-text {
+            display: table-cell;
+            width: 60%;
+            vertical-align: top;
+            padding-right: 48px;
+        }
+
+        .profile-cell-media {
+            display: table-cell;
+            width: 40%;
+            vertical-align: top;
+        }
+
+        .bio-text {
+            color: #d1d1d6;
+            font-size: 11pt;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .genre-tags {
+            margin-top: 32px;
+        }
+
+        .genre-badge {
+            display: inline-block;
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted-text);
+            margin-right: 12px;
+            margin-bottom: 12px;
+            border-radius: 3px;
+            background-color: rgba(255,255,255,0.02);
+        }
+
+        /* Podcast Widget Container */
+        .podcast-widget {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .widget-header {
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--light-text);
+        }
+
+        /* Simulated Media Player */
+        .media-player-placeholder {
+            background: linear-gradient(135deg, #181822 0%, #0d0d12 100%);
+            border: 1px solid #2a2a35;
+            padding: 30px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* Shop Layout via cleanly floated block elements or multi-column layout template */
+        .shop-row {
+            display: block;
+            margin: 0 -15px;
+            clear: both;
+        }
+
+        .product-card-wrap {
+            float: left;
+            width: 50%;
+            padding: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .product-card-wrap {
+                width: 100%;
+                float: none;
+            }
+            .profile-cell-text, .profile-cell-media {
+                display: block;
+                width: 100%;
+                padding-right: 0;
+            }
+            .profile-cell-media {
+                margin-top: 40px;
+            }
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        .product-card {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            transition: border-color 0.3s;
+        }
+
+        .product-card:hover {
+            border-color: #3a3a4a;
+        }
+
+        /* Simulated Visual Silhouette or Design Placeholder */
+        .product-image-box {
+            background-color: #1a1a22;
+            height: 380px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            position: relative;
+            border: 1px dashed #333;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            letter-spacing: 1px;
+            border-radius: 2px;
+        }
+
+        .product-meta-table {
+            display: table;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .product-title {
+            display: table-cell;
+            font-size: 14pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            display: table-cell;
+            text-align: right;
+            font-size: 14pt;
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .product-description {
+            font-size: 9.5pt;
+            color: var(--muted-text);
+            margin-bottom: 20px;
+        }
+
+        .product-specs {
+            border-top: 1px solid var(--border-color);
+            padding-top: 14px;
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            font-size: 8.5pt;
+            color: #a1a1aa;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-item strong {
+            color: var(--light-text);
+        }
+
+        /* Sizing Option Buttons */
+        .size-container {
+            margin-bottom: 20px;
+        }
+
+        .size-label {
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted-text);
+            margin-bottom: 8px;
+        }
+
+        .size-btn {
+            display: inline-block;
+            border: 1px solid #333;
+            background-color: transparent;
+            color: var(--light-text);
+            width: 40px;
+            height: 40px;
+            line-height: 38px;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: 600;
+            margin-right: 8px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .size-btn:hover {
+            border-color: var(--light-text);
+        }
+
+        .btn-shop {
+            display: block;
+            width: 100%;
+            background-color: transparent;
+            color: var(--light-text);
+            border: 1px solid var(--light-text);
+            padding: 14px 0;
+            text-align: center;
+            font-size: 9.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-shop:hover {
+            background-color: var(--light-text);
+            color: #0a0a0c;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 6px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted-text);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background-color: #181822;
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            color: var(--light-text);
+            font-size: 10pt;
+            border-radius: 4px;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 9pt;
+            color: var(--muted-text);
+            border-top: 1px solid var(--border-color);
+            background-color: #050507;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">JEAN LEMOS<span>.</span></div>
+                <div class="nav-menu">
+                    <a href="#home" class="active">Home</a>
+                    <a href="#about">Sobre</a>
+                    <a href="#podcast">Podcast</a>
+                    <a href="#shop">Loja</a>
+                    <a href="#booking">Bookings</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-tag">Raw & Hardgroove Techno</div>
+            <h1 class="hero-title">Jean Lemos</h1>
+            <p class="hero-subtitle">Mergulhe no hipnotismo industrial. Sets agressivos, produções estruturadas e o verdadeiro uniforme de pista sob medida.</p>
+            <a href="#shop" class="btn-primary">Ver Linha de Camisetas</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">O Artista</h2>
+            <div class="profile-table">
+                <div class="profile-cell-text">
+                    <p class="bio-text">Com uma forte bagagem na construção e mixagem de batidas industriais, Jean Lemos consolidou-se na cena Techno explorando as texturas mais profundas do Raw, os loops acelerados e enérgicos do Hardgroove e as progressões mentais e cíclicas do Hypnotic Techno.</p>
+                    <p class="bio-text">Suas apresentações e produções originais carregam um padrão estético rigoroso: o equilíbrio perfeito entre o peso analógico e a atmosfera densa das pistas underground. Esse mesmo rigor conceitual expande-se agora para além do som, definindo a identidade de suas peças exclusivas de vestuário.</p>
+                    <div class="genre-tags">
+                        <span class="genre-badge">Raw Techno</span>
+                        <span class="genre-badge">Hardgroove</span>
+                        <span class="genre-badge">Hypnotic Techno</span>
+                        <span class="genre-badge">Vinyl Aesthetics</span>
+                    </div>
+                </div>
+                <div class="profile-cell-media">
+                    <div class="podcast-widget">
+                        <div class="widget-header">Últimas Linhas / Conceito</div>
+                        <div style="font-size:9.5pt; color:var(--muted-text);">
+                            "A pista de dança exige liberdade de movimento, tecidos que respirem e um caimento que imponha presença no escuro."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podcast Section -->
+    <section id="podcast" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Techno Podcast</h2>
+            <div class="media-player-placeholder">
+                <div style="font-size: 14pt; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">Ouça o Último Set</div>
+                <p style="color: var(--muted-text); font-size: 10pt; margin-bottom: 24px;">Disponível via integração direta com SoundCloud / YouTube</p>
+                <div style="display:inline-block; border: 1px solid var(--accent-color); padding: 10px 24px; font-size: 9pt; text-transform: uppercase; letter-spacing: 1px; color: var(--light-text);">
+                    [ Elemento do Player Incorporado ]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Merchandise Section -->
+    <section id="shop" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Official Merchandise</h2>
+            <p style="color: var(--muted-text); margin-top: -30px; margin-bottom: 50px; font-size: 11pt;">Produção otimizada sob demanda. Caimento perfeito, conforto e alta durabilidade na noite.</p>
+            
+            <div class="shop-row">
+                <!-- Product 1: Oversize -->
+                <div class="product-card-wrap">
+                    <div class="product-card">
+                        <div class="product-image-box">
+                            <span class="product-badge">O Mais Vendido</span>
+                            <div style="position: absolute; bottom: 16px; left: 16px; color:#fff; font-size:9pt; font-weight:bold; background:rgba(0,0,0,0.6); padding:4px 8px;">PRETO / OFF-WHITE</div>
+                        </div>
+                        <div class="product-meta-table">
+                            <div class="product-title">Camiseta Oversize Techno</div>
+                            <div class="product-price">R$ 139,90</div>
+                        </div>
+                        <p class="product-description">Modelagem de rua autêntica com ombros caídos e caimento folgado. Desenvolvida estrategicamente para máximo conforto durante horas de dança.</p>
+                        
+                        <div class="product-specs">
+                            <div class="spec-item">Tecido: <strong>Algodão Premium Fio 26.1</strong></div>
+                            <div class="spec-item">Diferencial: <strong>Pré-encolhido de fábrica</strong></div>
+                            <div class="spec-item">Acabamento: <strong>Gola rebatida reforçada (Premium)</strong></div>
+                        </div>
+
+                        <div class="size-container">
+                            <div class="size-label">Selecione o Tamanho</div>
+                            <span class="size-btn">P</span>
+                            <span class="size-btn">M</span>
+                            <span class="size-btn">G</span>
+                            <span class="size-btn">GG</span>
+                        </div>
+                        
+                        <a href="https://api.whatsapp.com/send?phone=SEUNUMERO&text=Olá! Quero encomendar a Camiseta Oversize Techno" target="_blank" class="btn-shop">Encomendar via Checkout Seguro</a>
+                    </div>
+                </div>
+
+                <!-- Product 2: Box Fit -->
+                <div class="product-card-wrap">
+                    <div class="product-card">
+                        <div class="product-image-box">
+                            <span class="product-badge" style="background-color: #3a3a4a;">Tendência</span>
+                            <div style="position: absolute; bottom: 16px; left: 16px; color:#fff; font-size:9pt; font-weight:bold; background:rgba(0,0,0,0.6); padding:4px 8px;">DEEP BLACK</div>
+                        </div>
+                        <div class="product-meta-table">
+                            <div class="product-title">Camiseta Box Fit Industrial</div>
+                            <div class="product-price">R$ 129,90</div>
+                        </div>
+                        <p class="product-description">Modelagem com estrutura quadrada contemporânea e comprimento sutilmente mais curto. Garante uma proporção geométrica impecável e visual moderno.</p>
+                        
+                        <div class="product-specs">
+                            <div class="spec-item">Tecido: <strong>Algodão Encorpado 26.1</strong></div>
+                            <div class="spec-item">Diferencial: <strong>Corte geométrico anti-deformação</strong></div>
+                            <div class="spec-item">Estilo: <strong>Assinatura minimalista Jean Lemos</strong></div>
+                        </div>
+
+                        <div class="size-container">
+                            <div class="size-label">Selecione o Tamanho</div>
+                            <span class="size-btn">P</span>
+                            <span class="size-btn">M</span>
+                            <span class="size-btn">G</span>
+                        </div>
+                        
+                        <a href="https://api.whatsapp.com/send?phone=SEUNUMERO&text=Olá! Quero encomendar a Camiseta Box Fit Industrial" target="_blank" class="btn-shop">Encomendar via Checkout Seguro</a>
+                    </div>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking / Contact Section -->
+    <section id="booking" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Bookings & Contato</h2>
+            <p style="text-align:center; color:var(--muted-text); margin-bottom:40px; font-size:11pt;">Disponível para apresentações, podcasts, collabs ou dúvidas sobre pedidos.</p>
+            
+            <div class="booking-form">
+                <div class="form-group">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" class="form-input" placeholder="Ex: Roberto Silva">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">E-mail para Contato</label>
+                    <input type="email" class="form-input" placeholder="seuemail@exemplo.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mensagem / Proposta de Evento</label>
+                    <textarea class="form-textarea" placeholder="Descreva os detalhes do evento ou o seu pedido de camiseta..."></textarea>
+                </div>
+                <button class="btn-primary" style="border:none; cursor:pointer; width:100%;">Enviar Mensagem</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DJ Jean Lemos. Todos os direitos reservados. Design e estrutura otimizados sob demanda.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
